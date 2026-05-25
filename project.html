@@ -1,0 +1,300 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Egg, Leaf, Heart, Truck, Users, MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { useState } from "react";
+
+/**
+ * Design Philosophy: Rustic Agricultural Modern
+ * - Warm earth tones with sage green accents
+ * - Playfair Display for headings, Inter for body
+ * - Asymmetric layouts with organic flow
+ * - Subtle animations and hover effects
+ * 
+ * Brand: Singh's Farm
+ * Owner: Mr. Vikas Singh
+ * Phone: +91 7310175922
+ * Location: Layburwa, Bhojpur District, Balrampur, Uttar Pradesh
+ */
+
+export default function Home() {
+  const [email, setEmail] = useState("");
+
+  const whatsappOrderLink = "https://wa.me/917310175922?text=Hello%20Singh%27s%20Farm%2C%20I%20would%20like%20to%20place%20an%20order";
+
+  // Schema markup for SEO
+  const schemaMarkup = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Singh's Farm",
+    "image": "https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/singhs-farm-logo-4Sp9q6UeGEhsgtVieGfVd6.webp",
+    "description": "Premium layer chicken eggs and poultry products from Singh's Farm",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Layburwa",
+      "addressLocality": "Balrampur",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    },
+    "telephone": "+91-7310175922",
+    "url": "https://poultryfarm-etjvxgsp.manus.space",
+    "priceRange": "$$",
+    "areaServed": "IN",
+    "serviceType": ["Poultry Products", "Fresh Eggs", "Live Chickens", "Organic Feed"]
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Schema Markup for SEO */}
+      <script type="application/ld+json">
+        {JSON.stringify(schemaMarkup)}
+      </script>
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border">
+        <div className="container flex items-center justify-between h-16">
+          <div className="flex items-center gap-2">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/singhs-farm-logo-4Sp9q6UeGEhsgtVieGfVd6.webp" alt="Singh's Farm Logo" className="w-10 h-10" />
+            <span className="text-xl font-bold text-foreground">Singh's Farm</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
+            <a href="#products" className="text-sm font-medium hover:text-primary transition-colors">Products</a>
+            <a href="#why-us" className="text-sm font-medium hover:text-primary transition-colors">Why Us</a>
+            <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
+          </div>
+          <Button className="bg-primary hover:bg-primary/90" onClick={() => window.open(whatsappOrderLink, '_blank')}>Order Now</Button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-20 pb-32">
+        <div className="container grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Hero Image */}
+          <div className="relative h-96 lg:h-full rounded-2xl overflow-hidden shadow-2xl">
+            <img
+              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/hero-farm-landscape-VmBFAVbwBhW5gFJzncpyJP.webp"
+              alt="Beautiful poultry farm landscape at sunrise"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          </div>
+
+          {/* Hero Content */}
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <p className="text-accent font-semibold text-sm uppercase tracking-wide">Welcome to Singh's Farm</p>
+              <h1 className="text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+                Premium Layer Chicken Eggs & Poultry
+              </h1>
+            </div>
+            <p className="text-lg text-foreground/70 leading-relaxed">
+              Experience the finest quality eggs and poultry products from Singh's Farm. Managed by Mr. Vikas Singh, we raise healthy layer chickens with care and expertise, delivering fresh, nutritious products directly to your table.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white" onClick={() => window.open(whatsappOrderLink, '_blank')}>
+                Order Products <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>
+                Learn More
+              </Button>
+            </div>
+            <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border">
+              <div>
+                <p className="text-2xl font-bold text-primary">500+</p>
+                <p className="text-sm text-foreground/60">Happy Customers</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-primary">15+</p>
+                <p className="text-sm text-foreground/60">Years Experience</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-primary">100%</p>
+                <p className="text-sm text-foreground/60">Organic Feed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Curved Divider */}
+      <div className="relative h-20 bg-gradient-to-b from-background to-secondary/10 overflow-hidden">
+        <svg className="absolute bottom-0 w-full h-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,30 Q300,80 600,30 T1200,30 L1200,120 L0,120 Z" fill="currentColor" className="text-secondary/20" />
+        </svg>
+      </div>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-secondary/5">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground">
+                About Singh's Farm
+              </h2>
+              <p className="text-foreground/70 leading-relaxed">
+                Founded and managed by Mr. Vikas Singh, Singh's Farm combines traditional farming wisdom with modern technology. We maintain the highest standards of animal welfare and environmental responsibility, ensuring every product meets our quality promise.
+              </p>
+              <div className="space-y-4">
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                    <Leaf className="w-6 h-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Sustainable Practices</h3>
+                    <p className="text-sm text-foreground/60">Eco-friendly farming methods that protect our environment</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                    <Heart className="w-6 h-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Animal Welfare</h3>
+                    <p className="text-sm text-foreground/60">Chickens raised with care in spacious, clean facilities</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                    <Egg className="w-6 h-6 text-accent" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Quality Assurance</h3>
+                    <p className="text-sm text-foreground/60">Every product tested for freshness and nutritional value</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
+              <img
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/farm-workers-caring-bkEGLXtWrCmm6xQeVYCpFU.webp"
+                alt="Farm workers caring for chickens"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products Section */}
+      <section id="products" className="py-20">
+        <div className="container">
+          <div className="text-center mb-16">
+            <p className="text-accent font-semibold text-sm uppercase tracking-wide mb-2">Singh's Farm Products</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+              Fresh & Quality Poultry Products
+            </h2>
+            <p className="text-foreground/70 max-w-2xl mx-auto">
+              Discover our range of premium products, all produced with care and expertise
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Product 1: Eggs */}
+            <Card className="border-border hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+              <div className="relative h-48 overflow-hidden bg-gradient-to-br from-accent/20 to-accent/5">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/hero-eggs-harvest-kp6CG9aQpxqx5zWgUAqKrW.webp"
+                  alt="Fresh farm eggs"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <CardHeader>
+                <CardTitle className="text-foreground">Fresh Layer Eggs</CardTitle>
+                <CardDescription>Premium quality, nutrient-rich eggs</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-foreground/70">
+                  Collected daily from our healthy layer chickens. Rich in omega-3 and essential nutrients.
+                </p>
+                <div className="space-y-2">
+                  <p className="text-sm font-semibold text-foreground">Available in:</p>
+                  <ul className="text-sm text-foreground/60 space-y-1">
+                    <li>• Dozen (12 eggs)</li>
+                    <li>• Half dozen (6 eggs)</li>
+                    <li>• Bulk orders available</li>
+                  </ul>
+                </div>
+                <Button className="w-full bg-primary hover:bg-primary/90" onClick={() => window.open(whatsappOrderLink + '&text=Hello%20Singh%27s%20Farm%2C%20I%20would%20like%20to%20order%20Fresh%20Layer%20Eggs', '_blank')}>Order Now</Button>
+              </CardContent>
+            </Card>
+
+            {/* Product 2: Chickens */}
+            <Card className="border-border hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+              <div className="relative h-48 overflow-hidden bg-gradient-to-br from-secondary/20 to-secondary/5">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/hero-chickens-close-EHzfUqnxytHrijs9PgZnE7.webp"
+                  alt="Healthy layer chickens"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <CardHeader>
+                <CardTitle className="text-foreground">Live Chickens</CardTitle>
+                <CardDescription>Healthy layer hens for your farm</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-foreground/70">
+                  Premium layer chickens, vaccinated and healthy. Perfect for starting your own poultry operation.
+                </p>
+                <div className="space-y-2">
+                  <p className="text-sm font-semibold text-foreground">Features:</p>
+                  <ul className="text-sm text-foreground/60 space-y-1">
+                    <li>• Vaccinated & healthy</li>
+                    <li>• High egg production</li>
+                    <li>• Bulk discounts available</li>
+                  </ul>
+                </div>
+                <Button className="w-full bg-primary hover:bg-primary/90" onClick={() => window.open('https://wa.me/917310175922?text=Hello%20Singh%27s%20Farm%2C%20I%20would%20like%20to%20inquire%20about%20Live%20Chickens', '_blank')}>Inquire</Button>
+              </CardContent>
+            </Card>
+
+            {/* Product 3: Feed */}
+            <Card className="border-border hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
+              <div className="relative h-48 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663692796214/ETJVxgSpnAyJEuQTJHx6Gr/farm-facility-modern-UD4UCE2uuLxim6F23b9zAi.webp"
+                  alt="Modern farm facility"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <CardHeader>
+                <CardTitle className="text-foreground">Premium Feed</CardTitle>
+                <CardDescription>Nutritious organic feed blend</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-foreground/70">
+                  Specially formulated feed to maximize egg production and chicken health. 100% organic ingredients.
+                </p>
+                <div className="space-y-2">
+                  <p className="text-sm font-semibold text-foreground">Includes:</p>
+                  <ul className="text-sm text-foreground/60 space-y-1">
+                    <li>• Grains & legumes</li>
+                    <li>• Vitamins & minerals</li>
+                    <li>• Wholesale pricing</li>
+                  </ul>
+                </div>
+                <Button className="w-full bg-primary hover:bg-primary/90" onClick={() => window.open('https://wa.me/917310175922?text=Hello%20Singh%27s%20Farm%2C%20I%20would%20like%20to%20order%20Premium%20Feed', '_blank')}>Order</Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section id="why-us" className="py-20 bg-secondary/5">
+        <div className="container">
+          <div className="text-center mb-16">
+            <p className="text-accent font-semibold text-sm uppercase tracking-wide mb-2">Why Choose Singh's Farm</p>
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
+              What Sets Us Apart
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 bg-white rounded-xl border border-border hover:shadow-lg transition-shadow">
+              <div className="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                <Leaf className="w-6 h-6 text-accent" />
+              </div>
+              <h3 className="font-semibold text-foreground mb-2">Organic & Natural</h3>
+              <p className="text-sm text-foreground/60">100% organic feed and sustainable farming practices</p>
+            </div>
+            <div className="p-6 bg-w
+(Content truncated due to size limit. Use line ranges to read remaining content)
